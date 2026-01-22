@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project Name (TBD)
 
-## Getting Started
+Privacy-first group scheduling polls (When2Meet-style) with optional Google Calendar busy overlays. Event titles and details never appear in the UI and are never stored.
 
-First, run the development server:
+## Features
+- Create a poll with a date range and 15-minute slots
+- Share a link for attendee availability
+- Heatmap-style results for group overlap
+- Optional Google Calendar busy-time overlay (FreeBusy only)
+
+## Privacy at a glance
+- We only use busy time ranges; no event titles, descriptions, or attendees
+- We store availability selections, not calendar metadata
+- See `PRIVACY.md` for full details
+
+## Tech stack
+- Next.js App Router + React
+- TypeScript
+- Tailwind CSS
+- Prisma + PostgreSQL (planned for persistent storage)
+
+## Getting started
+Install dependencies and start the dev server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
+- `pnpm dev`: start the development server
+- `pnpm lint`: run ESLint
+- `pnpm build`: production build
+- `pnpm start`: run the production server
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
+There are no required environment variables for the current scaffold. When calendar integration or persistence is added, variables will be documented here and in `PRIVACY.md`.
 
-## Learn More
+## Contributing
+See `CONTRIBUTING.md` for setup and contribution guidelines.
 
-To learn more about Next.js, take a look at the following resources:
+## Security
+See `SECURITY.md` for how to report vulnerabilities.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT. See `LICENSE`.
