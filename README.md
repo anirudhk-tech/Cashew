@@ -20,10 +20,12 @@ Privacy-first group scheduling polls (When2Meet-style) with optional Google Cale
 - Prisma + PostgreSQL (planned for persistent storage)
 
 ## Getting started
-Install dependencies and start the dev server:
+Install dependencies, configure the database, and start the dev server:
 
 ```bash
 pnpm install
+echo 'DATABASE_URL="postgresql://postgres:postgres@localhost:5432/cashew?schema=public"' > .env
+pnpm prisma:migrate
 pnpm dev
 ```
 
@@ -36,7 +38,7 @@ Open `http://localhost:3000`.
 - `pnpm start`: run the production server
 
 ## Environment variables
-There are no required environment variables for the current scaffold. When calendar integration or persistence is added, variables will be documented here and in `PRIVACY.md`.
+- `DATABASE_URL`: PostgreSQL connection string
 
 ## Contributing
 See `CONTRIBUTING.md` for setup and contribution guidelines.

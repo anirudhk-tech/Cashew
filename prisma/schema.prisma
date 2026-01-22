@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Poll {
+  id            String             @id @default(cuid())
+  title         String
+  timezone      String
+  dateStart     DateTime
+  dateEnd       DateTime
+  slotMinutes   Int                @default(15)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  availabilities Availability[]
+  availabilitySlots AvailabilitySlot[]
+}
+
+model Availability {
+  id        String             @id @default(cuid())
+  pollId    String
+  name      String
+  email     String?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  poll      Poll               @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  slots     AvailabilitySlot[]
+
+  @@index([pollId])
+  @@index([pollId, name])
+  @@index([pollId, email])
+}
+
+model AvailabilitySlot {
+  id             String       @id @default(cuid())
+  availabilityId String
+  pollId         String
+  start          DateTime
+  end            DateTime
+  availability   Availability @relation(fields: [availabilityId], references: [id], onDelete: Cascade)
+  poll           Poll         @relation(fields: [pollId], references: [id], onDelete: Cascade)
+
+  @@index([pollId])
+  @@index([availabilityId])
+  @@index([pollId, start, end])
+}
